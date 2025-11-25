@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Interactive Panorama</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
+    />
+
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"
+    ></script>
+
+    <style>
+      /* CSS for the container */
+      #panorama-container {
+        width: 800px; /* Adjust as needed */
+        height: 400px; /* Adjust as needed */
+        margin: 50px auto;
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="panorama-container"></div>
+
+    <script>
+      pannellum.viewer("panorama-container", {
+        // **REQUIRED**: The path to your equirectangular (360°) image
+        type: "equirectangular", // Standard 360° image format
+        panorama: "./shot-panoramic-composition-living-room.jpg",
+
+        // OPTIONAL: Initial view settings
+        autoLoad: true, // Start loading the image immediately
+        hfov: 100, // Horizontal Field of View in degrees
+        yaw: 180, // Initial horizontal rotation (0 is center, 180 is the back)
+        pitch: 0, // Initial vertical rotation
+
+        // OPTIONAL: Controls
+        mouseZoom: false, // Disable mouse wheel zoom
+        showControls: true, // Show the default controls (fullscreen, zoom)
+      });
+    </script>
+  </body>
+</html>
